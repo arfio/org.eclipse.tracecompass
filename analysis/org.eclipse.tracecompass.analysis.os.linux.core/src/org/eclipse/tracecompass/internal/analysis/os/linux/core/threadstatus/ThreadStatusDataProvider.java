@@ -720,7 +720,7 @@ public class ThreadStatusDataProvider extends AbstractTmfTraceDataProvider imple
          * below slows down.
          */
         ThreadEntryModel.Builder entry = Iterables.find(fTidToEntry.get(tid),
-                cfe -> cfe.getStartTime() <= time && time <= cfe.getEndTime(), null);
+                cfe -> cfe != null && cfe.getStartTime() <= time && time <= cfe.getEndTime(), null);
         return entry != null ? entry.getId() : fTraceId;
     }
 
